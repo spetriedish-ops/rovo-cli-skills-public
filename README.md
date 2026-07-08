@@ -14,6 +14,7 @@ data, and people are genericized to placeholders like `<PLANNING_DOC_ID>` / `[sp
 | `skills/learning-distiller/` | Turn a single learning into one engaging, illustrated micro-nugget (not a wall of text). Includes the anti-"AI slop" philosophy and a code-based visual approach. |
 | `skills/nugget-builder/` | Produce a progressive series of short Loom enablement "nuggets" — talk track + real visuals + a tracked Jira lifecycle. (Placeholders where internal context was removed.) |
 | `skills/enterpriseclaw-build-guide/` | A hands-on build/troubleshooting guide skill. |
+| `skills/qtr-builder/` | Build a recurring Quarterly Technical Review (QTR) presentation — a *process-first* skill that drives the thinking (track, accounts, audience, goal), grounds it in real data, sequences plays into one narrative, sharpens closing questions, and produces a brief + optional interactive deck. Flexible across tracks/accounts/focus. |
 | `shared/enablement-shared.md` | The DRY pattern: common machinery (voice rules, anti-slop principle, a **Visual Asset Toolkit** for code-based diagrams + click-through decks) that multiple skills reference instead of duplicating. |
 | `shared/VOICE.md` | A **voice-capture** file + redirect log — how I calibrate an AI to write in my voice over time via an edit-and-diff loop. |
 | `shared/EXPERIMENT-LOG.md` | A log of a structured autonomy/voice/format experiment (delegating more to the agent, measuring edit-delta). |
