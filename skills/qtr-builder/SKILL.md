@@ -82,9 +82,12 @@ VERIFY extracted facts with the author — transcripts mishear names and numbers
 ---
 
 ## Reusable building blocks (optional — reference, not required)
-- **Interactive HTML deck pattern** — a self-contained single-file deck (data object + render JS +
-  brand styling). Treat any prior shell as a *reference*, not a hardwired dependency; a new/more
-  ambitious visual next time is encouraged.
+- **Interactive HTML deck shell (included):** `assets/qtr-deck-shell.html` is a ready-to-fill,
+  self-contained single-file deck (blank placeholders, no customer data) built for a Team-branded QTR.
+  `assets/HANDOFF.md` documents its structure and the enumerated data-injection points. To use it: copy
+  the shell into your work dir, inject your content (data object + static text) via targeted find/replace,
+  then verify + preview. Treat it as a *reference/starting point*, not a mandate — building a new, more
+  ambitious visual next quarter is encouraged.
 - **Workflow-selector "maturity journey"** — each opportunity = its own journey; stations = concrete
   sales steps; adaptive step count; done/holding step states for in-flight motions.
 - **Closing-questions grid**, **base64-embedded logos** (portability), **account overview cards**.
