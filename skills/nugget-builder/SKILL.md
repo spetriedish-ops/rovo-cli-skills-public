@@ -64,11 +64,11 @@ twg jira workitem update --site hello --id <KEY> --status "In Progress"
 
 **C. Publish** as a **child of the planning doc**:
 ```
-twg confluence page create --site hello \
+twg confluence content create --site hello \
   --space-id "~YOUR_PERSONAL_SPACE_KEY" \
   --parent-id <PLANNING_DOC_ID> \
   --title "Nugget <#> — <Title>" \
-  --body-file <file>.html --body-format html -y
+  --body-file <file>.html --format html -y
 ```
 
 **D. Update the work item with assets (NOT create).** Update the existing subtask (from Step 0) — add links (Confluence page, click-through deck path, Loom when recorded, any visual-companion repo) + a short summary of what was built:

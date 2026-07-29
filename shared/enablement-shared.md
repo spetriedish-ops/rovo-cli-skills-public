@@ -73,6 +73,24 @@ The antithesis/negation-flip — **"It's not X, it's Y"**, and variants "not X b
 
 ## Confluence / Jira mechanics (gotchas baked in)
 - **Load the `confluence-content` skill** for rich HTML rules before any create/update.
+- **CLI surface changed (>= 1.0.25):** the command is `twg confluence content ...` — `twg confluence page ...` no longer exists. The bundled `confluence-content` skill still documents the old surface; ignore it. Reads use `--detail full --format html`; writes use `--format html` (not `--body-format`).
+- **Updates need an OCC snapshot token.** Get it from the preceding read, then pass it back:
+  ```
+  twg confluence content get <id> --detail full --format html --body-output-file p.html -o json   # read snapshotToken
+  twg confluence content update <id> --body-file p.html --format html \
+    --snapshot-token "<token>" --version-message "..." -y
+  ```
+- **Images CAN be uploaded and embedded programmatically** (previously believed impossible). Three steps:
+  1. `twg confluence content attachments upload <pageId> --file <path> [--comment "..."]`
+  2. `twg confluence content attachments list <pageId> -o json` — read each `fileId`
+  3. Embed in the body HTML with the media node, where collection is `contentId-<pageId>`:
+     ```html
+     <figure data-type="media-single" data-layout="center" data-width="90">
+       <div data-type="media" data-media-type="file" data-id="<fileId>"
+            data-collection="contentId-<pageId>">name.png</div>
+     </figure>
+     ```
+  Verify by re-reading the page and confirming the media nodes survived the round-trip. This means screenshots/diagrams no longer need manual drag-and-drop.
 - **Always fetch fresh HTML** before editing; make minimal changes; never overwrite from memory.
 - Use a meaningful `--version-message` on every update.
 - **Personal space key:** `~YOUR_PERSONAL_SPACE_KEY` on `YOUR_SITE.atlassian.net`.
